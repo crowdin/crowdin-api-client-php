@@ -137,8 +137,19 @@ class Screenshot extends BaseModel
         return $this->updatedAt;
     }
 
+    /**
+     * @return int[]
+     */
     public function getLabelIds(): array
     {
         return $this->labelIds;
+    }
+
+    /**
+     * @param int[] $labelIds
+     */
+    public function setLabelIds(array $labelIds): void
+    {
+        $this->labelIds = $labelIds;
     }
 }

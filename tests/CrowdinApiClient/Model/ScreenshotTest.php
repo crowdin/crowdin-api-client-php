@@ -68,6 +68,17 @@ class ScreenshotTest extends TestCase
         $this->assertEquals($this->data['name'], $this->screenshot->getName());
     }
 
+    /**
+     * @test
+     */
+    public function testSetLabelIds()
+    {
+        $this->screenshot = new Screenshot($this->data);
+        $this->screenshot->setLabelIds([300]);
+
+        $this->assertEquals([300], $this->screenshot->getLabelIds());
+    }
+
     public function testLoadDataWithoutWebUrl(): void
     {
         $data = $this->data;
