@@ -207,6 +207,69 @@ class ScreenshotApiTest extends AbstractTestApi
         $this->assertEquals('test_edit.jpg', $screenshot->getName());
     }
 
+    public function testUpdateLabelIds()
+    {
+        $this->mockRequest([
+            'path' => '/projects/2/screenshots/2',
+            'method' => 'patch',
+            'body' => json_encode([
+                ['op' => 'replace', 'path' => '/labelIds', 'value' => [300]],
+            ]),
+            'response' => json_encode([
+                'data' => [
+                    'id' => 2,
+                    'name' => 'translate_with_siri.jpg',
+                    'labelIds' => [300],
+                ],
+            ]),
+        ]);
+
+        $screenshot = new Screenshot([
+            'id' => 2,
+            'name' => 'translate_with_siri.jpg',
+            'labelIds' => [100, 200],
+        ]);
+        $screenshot->setLabelIds([300]);
+
+        $updatedScreenshot = $this->crowdin->screenshot->update(2, $screenshot);
+
+        $this->assertInstanceOf(Screenshot::class, $updatedScreenshot);
+        $this->assertNotSame($screenshot, $updatedScreenshot);
+        $this->assertEquals(2, $updatedScreenshot->getId());
+        $this->assertEquals([300], $updatedScreenshot->getLabelIds());
+    }
+
+    public function testUpdateLabelIdsClearsLabels()
+    {
+        $this->mockRequest([
+            'path' => '/projects/2/screenshots/2',
+            'method' => 'patch',
+            'body' => json_encode([
+                ['op' => 'replace', 'path' => '/labelIds', 'value' => []],
+            ]),
+            'response' => json_encode([
+                'data' => [
+                    'id' => 2,
+                    'name' => 'translate_with_siri.jpg',
+                    'labelIds' => [],
+                ],
+            ]),
+        ]);
+
+        $screenshot = new Screenshot([
+            'id' => 2,
+            'name' => 'translate_with_siri.jpg',
+            'labelIds' => [100, 200],
+        ]);
+        $screenshot->setLabelIds([]);
+
+        $updatedScreenshot = $this->crowdin->screenshot->update(2, $screenshot);
+
+        $this->assertInstanceOf(Screenshot::class, $updatedScreenshot);
+        $this->assertNotSame($screenshot, $updatedScreenshot);
+        $this->assertEquals([], $updatedScreenshot->getLabelIds());
+    }
+
     public function testReplace()
     {
         $this->mockRequest([
