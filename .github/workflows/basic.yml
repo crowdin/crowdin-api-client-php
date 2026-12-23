@@ -61,7 +61,8 @@ jobs:
       - name: Upload coverage report to Codecov
         uses: codecov/codecov-action@v4
         with:
-          use_oidc: true
+          # Fork PRs get no OIDC token, so they use Codecov's tokenless upload
+          use_oidc: ${{ github.event.pull_request.head.repo.fork != true }}
 
       - name: Generate documentation
         run: |
