@@ -472,4 +472,22 @@ class BranchApiTest extends AbstractTestApi
         $this->assertInstanceOf(Branch::class, $branchNew);
         $this->assertEquals('develop-master-edit', $branchNew->getName());
     }
+
+    public function testUpdateNumericLookingName()
+    {
+        $branch = new Branch(['id' => 34, 'projectId' => 2, 'name' => '1.10']);
+        $branch->setName('1.1');
+
+        $this->mockRequest([
+            'path' => '/projects/2/branches/34',
+            'method' => 'patch',
+            'body' => '[{"op":"replace","path":"\/name","value":"1.1"}]',
+            'response' => json_encode(['data' => ['id' => 34, 'name' => '1.1']]),
+        ]);
+
+        $updated = $this->crowdin->branch->update($branch);
+
+        $this->assertNotSame($branch, $updated, 'No PATCH request was sent');
+        $this->assertSame('1.1', $updated->getName());
+    }
 }
