@@ -50,4 +50,14 @@ class CollectionTest extends TestCase
         $this->assertIsArray($collection->__toArray());
         $this->assertCount(3, $collection->__toArray());
     }
+
+    public function testAppendToEmptyCollection(): void
+    {
+        $collection = new Collection();
+
+        $collection[] = 'first';
+        $collection[] = 'second';
+
+        $this->assertSame(['first', 'second'], $collection->__toArray());
+    }
 }
