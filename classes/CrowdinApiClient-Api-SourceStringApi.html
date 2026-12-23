@@ -291,7 +291,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/CrowdinApiClient/Api/SourceStringApi.php"><a href="files/src-crowdinapiclient-api-sourcestringapi.html"><abbr title="src/CrowdinApiClient/Api/SourceStringApi.php">SourceStringApi.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">142</span>
+    <span class="phpdocumentor-element-found-in__line">148</span>
 
     </aside>
 
@@ -299,7 +299,7 @@
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">batchOperations</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$projectId</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$data</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">batchOperations</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$projectId</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$data</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$params</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -322,6 +322,16 @@
                     <section class="phpdocumentor-description"><p>string $data[op] required Patch operation to perform (replace, add, remove)<br>
 string <json-pointer> $data[path] required
 value $data[value] required object, string, int, or bool</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$params</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>string $params[updateOption] Applied when text or identifier changes. Default: keep_translations_and_approvals.
+Enum: &quot;keep_translations_and_approvals&quot; &quot;keep_translations&quot; &quot;clear_translations_and_approvals&quot;</p>
 </section>
 
             </dd>
@@ -365,7 +375,7 @@ value $data[value] required object, string, int, or bool</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/CrowdinApiClient/Api/SourceStringApi.php"><a href="files/src-crowdinapiclient-api-sourcestringapi.html"><abbr title="src/CrowdinApiClient/Api/SourceStringApi.php">SourceStringApi.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">179</span>
+    <span class="phpdocumentor-element-found-in__line">185</span>
 
     </aside>
 
@@ -519,7 +529,7 @@ array $data[fields] Enterprise only</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/CrowdinApiClient/Api/SourceStringApi.php"><a href="files/src-crowdinapiclient-api-sourcestringapi.html"><abbr title="src/CrowdinApiClient/Api/SourceStringApi.php">SourceStringApi.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">124</span>
+    <span class="phpdocumentor-element-found-in__line">127</span>
 
     </aside>
 
@@ -823,7 +833,7 @@ integer $params[offset]</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/CrowdinApiClient/Api/SourceStringApi.php"><a href="files/src-crowdinapiclient-api-sourcestringapi.html"><abbr title="src/CrowdinApiClient/Api/SourceStringApi.php">SourceStringApi.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">109</span>
+    <span class="phpdocumentor-element-found-in__line">112</span>
 
     </aside>
 
@@ -831,7 +841,7 @@ integer $params[offset]</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">update</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/CrowdinApiClient-Model-SourceString.html"><abbr title="\CrowdinApiClient\Model\SourceString">SourceString</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$sourceString</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/CrowdinApiClient-Model-SourceString.html"><abbr title="\CrowdinApiClient\Model\SourceString">SourceString</abbr></a>|null</span></code>
+                    <span class="phpdocumentor-signature__name">update</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/CrowdinApiClient-Model-SourceString.html"><abbr title="\CrowdinApiClient\Model\SourceString">SourceString</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$sourceString</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$params</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/CrowdinApiClient-Model-SourceString.html"><abbr title="\CrowdinApiClient\Model\SourceString">SourceString</abbr></a>|null</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -845,6 +855,16 @@ integer $params[offset]</p>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$params</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>string $params[updateOption] Applied when text or identifier changes. Default: keep_translations_and_approvals.
+Enum: &quot;keep_translations_and_approvals&quot; &quot;keep_translations&quot; &quot;clear_translations_and_approvals&quot;</p>
+</section>
+
             </dd>
             </dl>
 
@@ -890,7 +910,7 @@ integer $params[offset]</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/CrowdinApiClient/Api/SourceStringApi.php"><a href="files/src-crowdinapiclient-api-sourcestringapi.html"><abbr title="src/CrowdinApiClient/Api/SourceStringApi.php">SourceStringApi.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">165</span>
+    <span class="phpdocumentor-element-found-in__line">171</span>
 
     </aside>
 

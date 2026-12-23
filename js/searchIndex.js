@@ -15041,6 +15041,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/CrowdinApiClient-Model-Screenshot.html#method_getLabelIds"
         },                {
+            "fqsen": "\\CrowdinApiClient\\Model\\Screenshot\u003A\u003AsetLabelIds\u0028\u0029",
+            "name": "setLabelIds",
+            "summary": "",
+            "url": "classes/CrowdinApiClient-Model-Screenshot.html#method_setLabelIds"
+        },                {
             "fqsen": "\\CrowdinApiClient\\Model\\Screenshot\u003A\u003A\u0024id",
             "name": "id",
             "summary": "",
