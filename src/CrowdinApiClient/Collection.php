@@ -71,7 +71,7 @@ class Collection implements IteratorAggregate, ArrayAccess, Countable
     public function offsetSet($offset, $value): void
     {
         if ($offset === null) {
-            $offset = max(array_keys($this->_items)) + 1;
+            $offset = $this->_items ? max(array_keys($this->_items)) + 1 : 0;
         }
 
         $this->_items[$offset] = $value;
