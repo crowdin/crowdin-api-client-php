@@ -68,7 +68,7 @@ abstract class AbstractApi implements ApiInterface
                 $property = $property->toArray();
             }
 
-            if (isset($property) && $property != $value) {
+            if (isset($property) && !$this->isSameValue($property, $value)) {
                 $data[] = [
                     'op' => 'replace',
                     'path' => '/' . $key,
@@ -88,6 +88,36 @@ abstract class AbstractApi implements ApiInterface
         ];
 
         return $this->client->apiRequest('patch', $path, new ResponseModelDecorator(get_class($model)), $options);
+    }
+
+    /**
+     * Loose comparison that keeps strings strict: `==` treats numeric strings
+     * such as "1.10" and "1.1" as equal.
+     *
+     * @param mixed $current
+     * @param mixed $original
+     */
+    private function isSameValue($current, $original): bool
+    {
+        if (is_string($current) && is_string($original)) {
+            return $current === $original;
+        }
+
+        if (!is_array($current) || !is_array($original)) {
+            return $current == $original;
+        }
+
+        if (count($current) !== count($original)) {
+            return false;
+        }
+
+        foreach ($current as $key => $value) {
+            if (!array_key_exists($key, $original) || !$this->isSameValue($value, $original[$key])) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /**
